@@ -4,17 +4,16 @@
 # used as kernel tar.
 
 # RHEL kernel version-release
-%define kver   4.18.0-167
+%define kver   4.18.0-185
 %define source linux-%{kver}.el8
 
 Name:           libbpf
 Version:        0.0.4
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Libbpf library
 
 License:        LGPLv2 or BSD
 Source0:        %{source}.tar.xz
-Patch0:         0001-fix-i686-compilation.patch
 BuildRequires:  gcc elfutils-libelf-devel elfutils-devel python3
 
 %description
@@ -44,7 +43,6 @@ developing applications that use %{name}
 
 %prep
 %setup -n %{source}
-%patch0 -p1
 
 %build
 pushd tools/lib/bpf
@@ -69,6 +67,9 @@ popd
 %{_libdir}/libbpf.a
 
 %changelog
+* Wed Mar 04 2020 Jiri Olsa <jolsa@redhat.com> - 0.0.4-5
+- new kernel version [1809913]
+
 * Thu Jan 09 2020 Jiri Olsa <jolsa@redhat.com> - 0.0.4-4
 - missing libbpf.pc file [1759154]
 
