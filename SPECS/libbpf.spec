@@ -4,7 +4,7 @@
 # used as kernel tar.
 
 # RHEL kernel version-release
-%define kver   4.18.0-185
+%define kver   4.18.0-147
 %define source linux-%{kver}.el8
 
 Name:           libbpf
