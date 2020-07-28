@@ -4,17 +4,16 @@
 # used as kernel tar.
 
 # RHEL kernel version-release
-%define kver   4.18.0-167
+%define kver   4.18.0-221
 %define source linux-%{kver}.el8
 
 Name:           libbpf
-Version:        0.0.4
-Release:        3%{?dist}
+Version:        0.0.8
+Release:        1%{?dist}
 Summary:        Libbpf library
 
 License:        LGPLv2 or BSD
 Source0:        %{source}.tar.xz
-Patch0:         0001-fix-i686-compilation.patch
 BuildRequires:  gcc elfutils-libelf-devel elfutils-devel python3
 
 %description
@@ -44,16 +43,15 @@ developing applications that use %{name}
 
 %prep
 %setup -n %{source}
-%patch0 -p1
 
 %build
 pushd tools/lib/bpf
-%{libbpf_make}
+%{libbpf_make} prefix=%{_prefix}
 popd
 
 %install
 pushd tools/lib/bpf
-%{libbpf_make} prefix=%{_prefix} install_lib install_headers
+%{libbpf_make} prefix=%{_prefix} install_lib install_headers install_pkgconfig
 popd
 
 %files
@@ -63,11 +61,21 @@ popd
 %files devel
 %{_libdir}/libbpf.so
 %{_includedir}/bpf
+%{_libdir}/pkgconfig/libbpf.pc
 
 %files static
 %{_libdir}/libbpf.a
 
 %changelog
+* Fri Jun 26 2020 Jiri Olsa <jolsa@redhat.com> - 0.0.8-1
+- new kernel version [1846820]
+
+* Wed Mar 04 2020 Jiri Olsa <jolsa@redhat.com> - 0.0.4-5
+- new kernel version [1809913]
+
+* Thu Jan 09 2020 Jiri Olsa <jolsa@redhat.com> - 0.0.4-4
+- missing libbpf.pc file [1759154]
+
 * Sun Dec 15 2019 Jiri Olsa <jolsa@redhat.com> - 0.0.4-3
 - new kernel version [1759154]
 
