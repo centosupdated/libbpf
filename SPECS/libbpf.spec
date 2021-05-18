@@ -4,12 +4,12 @@
 # used as kernel tar.
 
 # RHEL kernel version-release
-%define kver   4.18.0-232
+%define kver   4.18.0-282
 %define source linux-%{kver}.el8
 
 Name:           libbpf
-Version:        0.0.8
-Release:        4%{?dist}
+Version:        0.2.0
+Release:        1%{?dist}
 Summary:        Libbpf library
 
 License:        LGPLv2 or BSD
@@ -68,6 +68,12 @@ popd
 %{_libdir}/libbpf.a
 
 %changelog
+* Fri Feb 05 2021 Jiri Olsa <jolsa@redhat.com> - 0.2.0-1
+- new kernel version [1919345]
+
+* Fri Jan 22 2021 Jiri Olsa <jolsa@redhat.com> - 0.0.9-1
+- new kernel version [1919345]
+
 * Wed Aug 12 2020 Jiri Olsa <jolsa@redhat.com> - 0.0.8-4
 - new kernel version [1846820]
 
