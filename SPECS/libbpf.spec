@@ -4,12 +4,12 @@
 # used as kernel tar.
 
 # RHEL kernel version-release
-%define kver   5.14.0-13
+%define kver   5.14.0-68
 %define source linux-%{kver}.el9
 
 Name:           libbpf
 Version:        0.5.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Libbpf library
 
 License:        LGPLv2 or BSD
@@ -76,6 +76,10 @@ popd
 %{_libdir}/libbpf.a
 
 %changelog
+* Wed Feb 23 2022 Viktor Malik <vmalik@redhat.com> - 2:0.5.0-4
+- Backport fix for netlink operations on ppc
+- Related: rhbz#2057476
+
 * Tue Nov 09 2021 Jiri Olsa <jolsa@redhat.com> - 2:0.5.0-3
 - pull new kernel sources with fixes
 - Related: rhbz#2006305
