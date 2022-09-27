@@ -4,12 +4,12 @@
 # used as kernel tar.
 
 # RHEL kernel version-release
-%define kver   5.14.0-68
+%define kver   5.14.0-118
 %define source linux-%{kver}.el9
 
 Name:           libbpf
-Version:        0.5.0
-Release:        4%{?dist}
+Version:        0.6.0
+Release:        1%{?dist}
 Summary:        Libbpf library
 
 License:        LGPLv2 or BSD
@@ -45,8 +45,6 @@ Requires: %{name}-devel = 2:%{version}-%{release}
 The %{name}-static package contains static library for
 developing applications that use %{name}
 
-%define _lto_cflags %{nil}
-
 %global libbpf_make \
   make DESTDIR=%{buildroot} OBJDIR=%{_builddir} CFLAGS="%{build_cflags} -fPIC" LDFLAGS="%{build_ldflags} -Wl,--no-as-needed" LIBDIR=/%{_libdir} NO_PKG_CONFIG=1
 
@@ -76,6 +74,12 @@ popd
 %{_libdir}/libbpf.a
 
 %changelog
+* Fri Jun 24 2022 Viktor Malik <vmalik@redhat.com> - 2:0.6.0-1
+- Update to 0.6.0 (BPF 5.16 rebase)
+- Related: rhbz#2010428
+- Enable LTO
+- Related: rhbz#1990029
+
 * Wed Feb 23 2022 Viktor Malik <vmalik@redhat.com> - 2:0.5.0-4
 - Backport fix for netlink operations on ppc
 - Related: rhbz#2057476
