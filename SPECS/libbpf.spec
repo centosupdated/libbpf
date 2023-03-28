@@ -4,12 +4,12 @@
 # used as kernel tar.
 
 # RHEL kernel version-release
-%define kver   5.14.0-118
+%define kver   5.14.0-234
 %define source linux-%{kver}.el9
 
 Name:           libbpf
-Version:        0.6.0
-Release:        1%{?dist}
+Version:        1.0.0
+Release:        2%{?dist}
 Summary:        Libbpf library
 
 License:        LGPLv2 or BSD
@@ -63,7 +63,7 @@ popd
 
 %files
 %{_libdir}/libbpf.so.%{version}
-%{_libdir}/libbpf.so.0
+%{_libdir}/libbpf.so.1
 
 %files devel
 %{_libdir}/libbpf.so
@@ -74,6 +74,18 @@ popd
 %{_libdir}/libbpf.a
 
 %changelog
+* Thu Jan 19 2023 Viktor Malik <vmalik@redhat.com> - 2:1.0.0-2
+- Update to BPF 6.0 rebase
+- Resolves: rhbz#2159763
+
+* Mon Jan 02 2023 Viktor Malik <vmalik@redhat.com> - 2:1.0.0-1
+- Update to 1.0.0 (BPF 5.19 rebase)
+- Resolves: rhbz#2157592
+
+* Tue Dec 13 2022 Viktor Malik <vmalik@redhat.com> - 2:0.8.0-1
+- Update to 0.8.0 (BPF 5.18 rebase)
+- Resolves: rhbz#2149243
+
 * Fri Jun 24 2022 Viktor Malik <vmalik@redhat.com> - 2:0.6.0-1
 - Update to 0.6.0 (BPF 5.16 rebase)
 - Related: rhbz#2010428
